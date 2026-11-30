@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-09 Mon 10:19 -->
+<!-- 2026-11-30 Mon 12:47 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RealSense D435i</title>
@@ -21,10 +21,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#description-1-P-1">Description</a></li>
+<li><a href="#description-1-P-2">Description</a></li>
 <li><a href="#setup-1-P-1">Setup</a>
 <ul>
-<li><a href="#installation-2-P-1">Installation</a></li>
+<li><a href="#installation-2-P-2">Installation</a></li>
 <li><a href="#testing-2-P-1">Testing</a></li>
 </ul>
 </li>
@@ -37,8 +37,8 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-description-1-P-1" class="outline-2">
-<h2 id="description-1-P-1">Description</h2>
+<div id="outline-container-description-1-P-2" class="outline-2">
+<h2 id="description-1-P-2">Description</h2>
 <div class="outline-text-2" id="text-orgf235f4f">
 <p>
 The <a href="https://www.realsenseai.com/products/430-series/">RealSense D435i</a> is an RGB-D depth camera
@@ -52,8 +52,8 @@ reason about 3D structures.  The addition of an IMU helps the system orient itse
 <h2 id="setup-1-P-1">Setup</h2>
 <div class="outline-text-2" id="text-setup-1-P-1">
 </div>
-<div id="outline-container-installation-2-P-1" class="outline-3">
-<h3 id="installation-2-P-1">Installation</h3>
+<div id="outline-container-installation-2-P-2" class="outline-3">
+<h3 id="installation-2-P-2">Installation</h3>
 <div class="outline-text-3" id="text-org69328d8">
 <p>
 There are two components required to use the RealSense from ROS: the library (<a href="https://index.ros.org/p/librealsense2/">https://index.ros.org/p/librealsense2/</a>)
@@ -106,7 +106,7 @@ and it will be treated as a regular camera.</li>
 </ul></li>
 <li>The most common way to launch the realsense in ROS is with it's Launchfile:
 <ul class="org-ul">
-<li><code>ros2 launch realsense2_camera rs_launch.py depth_module.profile:=1280x720x30 pointcloud.enable:=true</code></li>
+<li><code>ros2 launch realsense2_camera rs_launch.py depth_module.depth_profile:=1280,720,30 pointcloud.enable:=true</code></li>
 <li>There are many options and parameters and topics, so you can explore further. For example <code>align_depth.enable:=true</code> will provide depth-aligned images
 <ul class="org-ul">
 <li>A few key namespaces and topics are:

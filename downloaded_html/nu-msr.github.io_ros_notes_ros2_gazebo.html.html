@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-10-22 Thu 09:26 -->
+<!-- 2026-11-30 Mon 12:47 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Simulation</title>
@@ -22,7 +22,7 @@
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
 <li><a href="#gazebo-and-ros-1-P-1">Gazebo and ROS</a></li>
-<li><a href="#installation-1-P-1">Installation</a></li>
+<li><a href="#installation-1-P-2">Installation</a></li>
 <li><a href="#running-1-P-1">Running</a>
 <ul>
 <li><a href="#from-the-command-line-2-P-1">From the Command Line</a></li>
@@ -76,8 +76,8 @@ These notes discuss practical usage of <a href="https://gazebosim.org/home">(Mod
 </p>
 </div>
 </div>
-<div id="outline-container-installation-1-P-1" class="outline-2">
-<h2 id="installation-1-P-1">Installation</h2>
+<div id="outline-container-installation-1-P-2" class="outline-2">
+<h2 id="installation-1-P-2">Installation</h2>
 <div class="outline-text-2" id="text-orgdaad0dc">
 <ol class="org-ol">
 <li>Install gazebo and its ROS components with <code>sudo apt install ros-lyrical-ros-gz</code></li>
@@ -108,7 +108,7 @@ when the <code>install/setup.bash</code> is sourced.</li>
 </div>
 <div id="outline-container-from-the-command-line-2-P-1" class="outline-3">
 <h3 id="from-the-command-line-2-P-1">From the Command Line</h3>
-<div class="outline-text-3" id="text-orge838ac6">
+<div class="outline-text-3" id="text-org54b8ced">
 <ol class="org-ol">
 <li>Run gazebo with <code>ros2 launch ros_gz_sim gz_sim.launch.py</code>
 <ul class="org-ul">
@@ -129,7 +129,7 @@ when the <code>install/setup.bash</code> is sourced.</li>
 </div>
 <div id="outline-container-from-a-launch-file-2-P-1" class="outline-3">
 <h3 id="from-a-launch-file-2-P-1">From a Launch File</h3>
-<div class="outline-text-3" id="text-org7a0f110">
+<div class="outline-text-3" id="text-orga57dac1">
 <ol class="org-ol">
 <li>The server can be started with the <a href="https://gazebosim.org/docs/jetty/ros2_launch_gazebo/#using-a-custom-launch-file"><code>&lt;gz_server&gt;</code></a> action in an XML launchfile</li>
 <li>The <a href="https://github.com/gazebosim/ros_gz/blob/lyrical/ros_gz_sim/ros_gz_sim/actions/gzserver.py">GzServer</a> action is used in a Python launchfile
@@ -364,7 +364,7 @@ or from a <code>model_string</code> by using command substitution: <code>$(xacro
 </div>
 <div id="outline-container-from-a-launch-file-2-P-2" class="outline-3">
 <h3 id="from-a-launch-file-2-P-2">From a Launch File</h3>
-<div class="outline-text-3" id="text-org147742f">
+<div class="outline-text-3" id="text-orge1ce33f">
 <ol class="org-ol">
 <li>The <a href="https://gazebosim.org/docs/latest/ros2_spawn_model/#spawn-a-model-from-a-custom-launch-file"><code>&lt;gz_spawn_model&gt;</code></a> tag is used to spawn a robot from an XML launch file</li>
 <li>There is also <a href="https://github.com/gazebosim/ros_gz/blob/lyrical/ros_gz_sim/ros_gz_sim/actions/gz_spawn_model.py">GzSpawnModel</a> for python launchfiles
@@ -397,7 +397,7 @@ or from a <code>model_string</code> by using command substitution: <code>$(xacro
 </div>
 <div id="outline-container-from-the-command-line-2-P-2" class="outline-3">
 <h3 id="from-the-command-line-2-P-2">From the Command Line</h3>
-<div class="outline-text-3" id="text-org54b8ced">
+<div class="outline-text-3" id="text-org2315870">
 <ul class="org-ul">
 <li><code>ros2 run ros_gz_bridge parameter_bridge topic@ros_type@gz_type</code>
 <ul class="org-ul">
@@ -418,7 +418,7 @@ or from a <code>model_string</code> by using command substitution: <code>$(xacro
 </div>
 <div id="outline-container-from-a-launch-file-2-P-3" class="outline-3">
 <h3 id="from-a-launch-file-2-P-3">From a Launch File</h3>
-<div class="outline-text-3" id="text-orga57dac1">
+<div class="outline-text-3" id="text-org11127ef">
 <ol class="org-ol">
 <li>The <a href="https://gazebosim.org/docs/latest/ros2_integration/#launching-the-bridge-using-the-launch-files-included-in-ros-gz-bridge-package"><code>&lt;ros_gz_bridge&gt;</code></a> tag is used to start the bridge from an XML launch file
 <ul class="org-ul">
