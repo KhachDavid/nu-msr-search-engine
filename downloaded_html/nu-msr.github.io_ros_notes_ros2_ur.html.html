@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-30 Mon 12:47 -->
+<!-- 2026-11-30 Mon 16:43 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>UR Robots</title>
@@ -21,19 +21,24 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#introduction-1-P-5">Introduction</a></li>
+<li><a href="#introduction-1-P-1">Introduction</a></li>
 <li><a href="#ur_setup">Software Setup</a></li>
 <li><a href="#mock-robot-controller-1-P-1">Mock Robot Controller</a>
 <ul>
-<li><a href="#no-robot-no-problem-2-P-2">No Robot, No Problem</a></li>
+<li><a href="#without-gripper-2-P-1">Without Gripper</a></li>
+<li><a href="#no-robot-no-problem-2-P-1">No Robot, No Problem</a></li>
 </ul>
 </li>
-<li><a href="#the-robot-1-P-1">The Robot</a></li>
+<li><a href="#the-robot-1-P-1">The Robot</a>
+<ul>
+<li><a href="#pure-ur-no-end-effector--2-P-1">Pure UR (no end effector)</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-introduction-1-P-5" class="outline-2">
-<h2 id="introduction-1-P-5">Introduction</h2>
+<div id="outline-container-introduction-1-P-1" class="outline-2">
+<h2 id="introduction-1-P-1">Introduction</h2>
 <div class="outline-text-2" id="text-org5a612ed">
 <p>
 UR robots have a unified interface for controlling them.
@@ -52,16 +57,30 @@ The robots we have in the lab are UR7e robots.
 <ul class="org-ul">
 <li>(e.g., on lyrical <code>sudo apt install ros-lyrical-ur</code>)</li>
 </ul></li>
-<li>Add a static ip connection <code>nmcli con add type ethernet con-name UR ifname &lt;ETH0&gt; ip4 192.168.56.1/24</code>
+<li>Add a static ip connection <code>nmcli con add type ethernet con-name UR ifname &lt;ETH0&gt; ip4 192.168.18.101/24</code>
 <ul class="org-ul">
 <li>Replace <code>&lt;ETH0&gt;</code> with the name of your ethernet device (run <code>nmcli</code> to list them)</li>
 </ul></li>
+<li>UR7e-1's IP (closer to makerspace) is <code>192.168.18.5</code></li>
+<li>UR7e-2's IP (closer to the atrium) is <code>192.168.18.6</code></li>
+<li>Create a new ROS workspace (e.g., <code>ws/ur</code>)</li>
+<li>From the workspace directory:
+<code>vcs import --input https://nu-msr.github.io/ros_notes/images/ur.repos src</code></li>
+<li><code>colcon build</code></li>
+<li>This workspace must be sourced whenever you want to use the UR with the gripper</li>
 </ol>
 </div>
 </div>
 <div id="outline-container-mock-robot-controller-1-P-1" class="outline-2">
 <h2 id="mock-robot-controller-1-P-1">Mock Robot Controller</h2>
 <div class="outline-text-2" id="text-org9e2a71c">
+<ul class="org-ul">
+<li>With gripper: <code>ros2 launch ur7e_robotiq_moveit_config demo.launch.py</code></li>
+</ul>
+</div>
+<div id="outline-container-without-gripper-2-P-1" class="outline-3">
+<h3 id="without-gripper-2-P-1">Without Gripper</h3>
+<div class="outline-text-3" id="text-orgd44bb64">
 <ul class="org-ul">
 <li>The fake robot controller:
 <code>ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur7e robot_ip:=none use_mock_hardware:=true launch_rviz:=false</code></li>
@@ -70,8 +89,9 @@ The robots we have in the lab are UR7e robots.
 <li>We let the moveit launchfile start <code>rviz</code> so that we get the full <code>moveit rviz</code> setup.</li>
 </ul>
 </div>
-<div id="outline-container-no-robot-no-problem-2-P-2" class="outline-3">
-<h3 id="no-robot-no-problem-2-P-2">No Robot, No Problem</h3>
+</div>
+<div id="outline-container-no-robot-no-problem-2-P-1" class="outline-3">
+<h3 id="no-robot-no-problem-2-P-1">No Robot, No Problem</h3>
 <div class="outline-text-3" id="text-orgd5eb2aa">
 <p>
 Run a MoveIt kinematic simulation of the robot locally, even when not connected.
@@ -88,13 +108,18 @@ Run a MoveIt kinematic simulation of the robot locally, even when not connected.
 <ol class="org-ol">
 <li>Power on the robot by pressing the button on the teach pendant</li>
 <li>In the lower left corner of the screen press the power button and unlock and activate the robot</li>
-<li>Press the Play button on the bottom middle of the screen
-<ul class="org-ul">
-<li>The program should be called <i>ros_control</i></li>
-</ul></li>
+<li>In one terminal <code>ros2 launch ur7e_robotiq_bringup start_robot.launch.py robot_ip:=&lt;ROBOT_IP&gt;</code></li>
+<li>In another terminal <code>ros2 launch ur7e_robotiq_moveit_config moveit.launch.py</code></li>
+</ol>
+</div>
+<div id="outline-container-pure-ur-no-end-effector--2-P-1" class="outline-3">
+<h3 id="pure-ur-no-end-effector--2-P-1">Pure UR (no end effector)</h3>
+<div class="outline-text-3" id="text-org7046c8f">
+<ol class="org-ol">
 <li>In one terminal <code>ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur7e robot_ip:=none use_mock_hardware:=true launch_rviz:=false</code></li>
 <li>In another terminal <code>ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur7e launch_rviz:=true</code></li>
 </ol>
+</div>
 </div>
 </div>
 </div>
