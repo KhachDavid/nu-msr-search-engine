@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-02 Mon 10:20 -->
+<!-- 2026-12-22 Tue 13:53 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Citation Rules</title>
@@ -32,6 +32,7 @@
 <li><a href="#general-versus-inline-citations-2-P-1">General versus Inline Citations</a></li>
 <li><a href="#inline-code-citations-2-P-1">Inline Code Citations</a></li>
 <li><a href="#inline-comment-citations-2-P-1">Inline Comment Citations</a></li>
+<li><a href="#websites-2-P-1">Websites</a></li>
 </ul>
 </li>
 <li><a href="#ai-tools-1-P-1">AI Tools</a>
@@ -69,7 +70,7 @@ is your responsibility to seek clarification and understand and implement these 
 </div>
 <div id="outline-container-reports-and-written-work-including-portfolios--1-P-1" class="outline-2">
 <h2 id="reports-and-written-work-including-portfolios--1-P-1">Reports and Written Work (including Portfolios)</h2>
-<div class="outline-text-2" id="text-org02862b5">
+<div class="outline-text-2" id="text-orge1e4b16">
 <ol class="org-ol">
 <li>For reports and other formal written work, the format used should follow <a href="http://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf">The IEEE Reference Style Guide for Authors</a> [1],
 with some additions and modifications noted below.</li>
@@ -79,7 +80,7 @@ with some additions and modifications noted below.</li>
 <li>To cite pages, a figure, or a section etc. within a work, do so like [1, Fig. 4], [2, pp. 45-48].</li>
 <li>The ordering of the citations in the reference list is not important for the purposes of the honor code:
 however, it may be important as part of proper formatting and style.</li>
-<li>When citing online resources, you should always include the date you accessed the resource.</li>
+<li>When citing online resources, always include the full date you accessed the resource, in the form <code>Accessed: Abbrev. Month Day, Year.</code> (e.g., <code>Accessed: Sep. 23, 2026.</code>).</li>
 <li>All direct quotations or text copied verbatim must be surrounded by quotation marks (<code>"</code>") and cited inline.</li>
 <li>When citing a git repository or a file from a git repository, the citation must include the SHA1 hash of the commit that was used.
 <ul class="org-ul">
@@ -102,7 +103,7 @@ however, it may be important as part of proper formatting and style.</li>
 and acknowledged where authorship is acknowledged (e.g., in the <code>README.md</code> or on the portfolio post).</li>
 <li>The absence of a first reference stating who you worked with is a declaration that you did not work with anybody on the assignment.</li>
 <li>If a student or group of students makes a contribution that requires an inline citation, those students should be listed on a separate line,
-using the format outlined in [1, Sec. Q], which looks like <code>Author1, Author2, private communication, Abbrev Month, year</code></li>
+using the IEEE private communication format [1, Sec. Q]: <code>Full Name 1, Full Name 2, private communication, Abbrev. Month, Year.</code> (e.g., <code>John Smith, private communication, Sep. 2026.</code>).</li>
 <li>You may optionally provide a summary of the conversation under the citation in the <code>citations.txt</code> or refer to a separate file under <code>transcripts/</code>
 with a description. The purpose of the summary is to provide additional context for what the conversation covered.</li>
 </ol>
@@ -111,7 +112,7 @@ with a description. The purpose of the summary is to provide additional context 
 </div>
 <div id="outline-container-source-code-1-P-1" class="outline-2">
 <h2 id="source-code-1-P-1">Source Code</h2>
-<div class="outline-text-2" id="text-orga7ea88f">
+<div class="outline-text-2" id="text-org961cfa3">
 <ol class="org-ol">
 <li>All source code that you write should be in a <code>git</code> repository, and these guidelines assume that.</li>
 <li>In the base directory of the git repository, create a file called <code>citations.txt</code></li>
@@ -129,7 +130,7 @@ with a description. The purpose of the summary is to provide additional context 
 </div>
 <div id="outline-container-general-versus-inline-citations-2-P-1" class="outline-3">
 <h3 id="general-versus-inline-citations-2-P-1">General versus Inline Citations</h3>
-<div class="outline-text-3" id="text-org39759dc">
+<div class="outline-text-3" id="text-orgf4df9e8">
 <ol class="org-ol">
 <li>General citations are required for any outside source used
 <ul class="org-ul">
@@ -147,7 +148,7 @@ with a description. The purpose of the summary is to provide additional context 
 </div>
 <div id="outline-container-inline-code-citations-2-P-1" class="outline-3">
 <h3 id="inline-code-citations-2-P-1">Inline Code Citations</h3>
-<div class="outline-text-3" id="text-orgdaf756b">
+<div class="outline-text-3" id="text-org9a30d0f">
 <ol class="org-ol">
 <li>Inline citations for code have extra requirements to ensure that it is clear where your work begins and another ends.</li>
 <li><p>
@@ -157,30 +158,30 @@ The following are the only acceptable formats for citing a portion of code inlin
 <li>For <code>C++ or C</code>:</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-c++"><span class="org-comment-delimiter">// </span><span class="org-comment">BEGIN_CITATION [4, file.cpp:123-456]
+<pre class="src src-c++"><code><span class="org-comment-delimiter">// </span><span class="org-comment">BEGIN_CITATION [4, file.cpp:123-456]
 </span>Code that was influenced by the citation here
 <span class="org-comment-delimiter">// </span><span class="org-comment">END_CITATION</span>
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
 <li>For <code>Python</code> or other languages where <code>#</code> is a comment:</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-python"><span class="org-comment-delimiter"># </span><span class="org-comment">BEGIN_CITATION [5]
+<pre class="src src-python"><code><span class="org-comment-delimiter"># </span><span class="org-comment">BEGIN_CITATION [5]
 </span>Code that was influenced by the citation here
 <span class="org-comment-delimiter"># </span><span class="org-comment">END_CITATION</span>
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
 <li>For <code>xml</code> and similar languages:</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-xml"><span class="org-comment-delimiter">&lt;!-- </span><span class="org-comment">BEGIN_CITATION [6]</span><span class="org-comment-delimiter"> --&gt;</span><span class="org-nxml-text">
+<pre class="src src-xml"><code><span class="org-comment-delimiter">&lt;!-- </span><span class="org-comment">BEGIN_CITATION [6]</span><span class="org-comment-delimiter"> --&gt;</span><span class="org-nxml-text">
 Code that was influenced by the citation here
 </span><span class="org-comment-delimiter">&lt;!-- </span><span class="org-comment">END_CITATION</span><span class="org-comment-delimiter"> --&gt;</span>
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>Other languages, should use their comment character.</li>
@@ -204,7 +205,7 @@ functional, or architectural (outside of the assignment specifications) influenc
 </div>
 <div id="outline-container-inline-comment-citations-2-P-1" class="outline-3">
 <h3 id="inline-comment-citations-2-P-1">Inline Comment Citations</h3>
-<div class="outline-text-3" id="text-org8d80995">
+<div class="outline-text-3" id="text-org7ba2810">
 <ul class="org-ul">
 <li>Comments are treated like other written text for the purpose of inline citations.</li>
 <li>It can be appropriate to provide inline citations in comments.
@@ -215,17 +216,28 @@ understand the theory behind the code.</li>
 </ul>
 </div>
 </div>
+<div id="outline-container-websites-2-P-1" class="outline-3">
+<h3 id="websites-2-P-1">Websites</h3>
+<div class="outline-text-3" id="text-org728671c">
+<p>
+Uses standard IEEE format:
+</p>
+<ul class="org-ul">
+<li>"Title." Site Name. Accessed: Abbrev. Month, Day, Year. [Online]. Available: URL</li>
+</ul>
+</div>
+</div>
 </div>
 <div id="outline-container-ai-tools-1-P-1" class="outline-2">
 <h2 id="ai-tools-1-P-1">AI Tools</h2>
-<div class="outline-text-2" id="text-orge82599a">
+<div class="outline-text-2" id="text-orgb238e24">
 <p>
 There are additional rules for AI tools, depending on the nature of the tool.
 </p>
 <ol class="org-ol">
-<li>The citation format is  <code>Model Name, ver X. Company Name. Used On: Date.</code>
+<li><code>Tool (Model). Company. Accessed: Abbrev. Month Day, Year.</code> (e.g., <code>Claude Code (Opus 5). Anthropic. Accessed: Sep. 23, 2026.</code>)
 <ul class="org-ul">
-<li>Company name may be <code>Self-Hosted</code> if you are self-hosting the assistant.</li>
+<li>For use spanning several days you may use a single day within the range.</li>
 </ul></li>
 <li>You may choose to include a transcript or additional context for the conversation, in order to clarify
 <ol class="org-ol">
@@ -238,7 +250,7 @@ There are additional rules for AI tools, depending on the nature of the tool.
 </div>
 <div id="outline-container-agentic-ai-2-P-1" class="outline-3">
 <h3 id="agentic-ai-2-P-1">Agentic AI</h3>
-<div class="outline-text-3" id="text-org88c48d8">
+<div class="outline-text-3" id="text-orge8d7e5c">
 <p>
 If your AI tool directly edits code and makes git commits:
 </p>
@@ -256,14 +268,15 @@ If your AI tool directly edits code and makes git commits:
 Here is an example
 </p>
 <div class="org-src-container">
-<pre class="src src-nil">[4] Claude Code: Opus 5, Anthropic. Used On 5/5/2026. Transcript Available: transcripts/agent_export.txt
-- Files written by AI:
-    - file1.py
-    - file2.py
-- Files written by me
-    - file3.py
-    - file4.py
-</pre>
+<pre class="src src-nil"><code>[4] Claude Code (Opus 5). Anthropic. Accessed: May 5, 2026.
+    Full Transcript: transcripts/agent_export.txt
+    Files written by AI:
+        file1.py
+        file2.py
+    Files written by me:
+        file3.py
+        file4.py
+</code></pre>
 </div></li>
 </ul></li>
 <li>You can also add clarifying statements such as
@@ -275,7 +288,7 @@ Here is an example
 </div>
 <div id="outline-container-code-completion-ai-2-P-1" class="outline-3">
 <h3 id="code-completion-ai-2-P-1">Code Completion AI</h3>
-<div class="outline-text-3" id="text-org7855c07">
+<div class="outline-text-3" id="text-org56a5a80">
 <p>
 Some generative AI tools are built into editors (e.g., Copilot)
 </p>
@@ -297,14 +310,14 @@ Some generative AI tools are built into editors (e.g., Copilot)
 </div>
 <div id="outline-container-transcripts-2-P-1" class="outline-3">
 <h3 id="transcripts-2-P-1">Transcripts</h3>
-<div class="outline-text-3" id="text-org056d274">
+<div class="outline-text-3" id="text-orgf659b9c">
 <ol class="org-ol">
 <li>It may be useful to include a transcript of your conversation with an AI chatbot, or otherwise document your interactions with AI.
 <ul class="org-ul">
 <li>Place the transcript under the <code>transcripts/</code> directory or provide a persistent URL to the transcript.</li>
-<li>Refer to them on the second line of <code>citations.txt</code> as
+<li>Refer to them either on the first or subsequent lines of the citation as
 <ul class="org-ul">
-<li>"[ Full | Redacted | Partial | Edited | Summary ] [with AI] Transcript: &lt;url | transcripts/filename&gt;"</li>
+<li>"[ Full | Redacted | Partial | Edited | Summary ] [-With-AI] Transcript: &lt;url | transcripts/filename&gt;"</li>
 </ul></li>
 <li>Full means the complete transcript, as exported from the AI tool (be careful, such transcripts can reveal personal information)</li>
 <li>Redacted means only personal information was replaced (such as your name with USER)</li>
@@ -318,14 +331,14 @@ Some generative AI tools are built into editors (e.g., Copilot)
 <li>AI may be used to help prepare transcripts, however, you are fully responsible for the generated content.
 <ul class="org-ul">
 <li>What is reported in the transcript must be an accurate depiction of how you used AI.</li>
-<li>The usage must be disclosed by adding <code>with AI</code>, but no further citation is required.</li>
+<li>The usage must be disclosed by adding <code>-With-AI</code>, but no further citation is required.</li>
 </ul></li>
 </ol>
 </div>
 </div>
 <div id="outline-container-artifacts-2-P-1" class="outline-3">
 <h3 id="artifacts-2-P-1">Artifacts</h3>
-<div class="outline-text-3" id="text-org5e8db46">
+<div class="outline-text-3" id="text-org2721bdb">
 <ol class="org-ol">
 <li>During your AI usage, the AI may produce reference documents, graphics, or other references that you then go on to use</li>
 <li>Such artifacts can be included under the <code>transcripts/</code> directory or a persistent, publicly-accessible URL to them can be provided</li>
@@ -336,28 +349,31 @@ Some generative AI tools are built into editors (e.g., Copilot)
 </div>
 <div id="outline-container-example-1-P-1" class="outline-2">
 <h2 id="example-1-P-1">Example</h2>
-<div class="outline-text-2" id="text-org59e472c">
+<div class="outline-text-2" id="text-org2b37ca5">
 <p>
 Here is an example <code>citations.txt</code>:
 </p>
 <div class="org-src-container">
-<pre class="src src-nil">Worked With: [List every person you worked with generally here.]
-[1] Claude Sonnet 4. Anthropic. Used on 9/21/2025. Edited with AI Transcript: transcripts/claude_session.txt
-    - Files written by me:
-       - care_alot.py
-[2] ChatGpt. OpenAIUsed on 9/22/2023. Full Transcript: transcripts/transcript1.txt
-     Used to help explain some difficult concepts
-[3] https://stackoverflow.com/the/answer Accessed on 9/23/22
-    Provided general information on debugging bugs
-[4] John Smith [if John Smith gave you a specific idea outside of generally working with you].
-     Discussed the algorithm, I used his pseudocode and implemented it in python
-</pre>
+<pre class="src src-nil"><code>[1] Worked With: Jane Doe, John Doe.
+[2] Claude Code (Opus 5). Anthropic. Accessed: Sep. 22, 2026.
+    Used to write the launch files and explain launch substitutions.
+    Edited-With-AI Transcript: transcripts/claude_session.txt
+    Files written by me:
+        care_alot.py
+[3] ChatGPT (GPT-5). OpenAI. Accessed: Sep. 22, 2026.
+    Used to help explain some difficult concepts.
+    Full Transcript: transcripts/transcript1.txt
+[4] "How do I debug a segfault in C++?" Stack Overflow. Accessed: Sep. 23, 2026. [Online]. Available: https://stackoverflow.com/the/answer
+    Provided general information on debugging.
+[5] John Smith, private communication, Sep. 2026.
+    Discussed the algorithm; I used his pseudocode and implemented it in Python.
+</code></pre>
 </div>
 </div>
 </div>
 <div id="outline-container-group-projects-1-P-1" class="outline-2">
 <h2 id="group-projects-1-P-1">Group Projects</h2>
-<div class="outline-text-2" id="text-org81be107">
+<div class="outline-text-2" id="text-org345ca0e">
 <p>
 In group coding projects (and unless otherwise specified), each person should be assigned a letter (<code>a-z</code>) an maintain their own citation numbering:
 </p>
@@ -373,15 +389,15 @@ In group coding projects (and unless otherwise specified), each person should be
 </div>
 <div id="outline-container-references-1-P-1" class="outline-2">
 <h2 id="references-1-P-1">References</h2>
-<div class="outline-text-2" id="text-org4863dab">
+<div class="outline-text-2" id="text-orgd1d528e">
 <p>
-[1] IEEE Publication Operations. <i>IEEE Reference Guide</i>, V11.29.2023. 2023. Accessed: 9/5/2024 [Online]. Available <a href="https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf">https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf</a>
+[1] IEEE Publication Operations. <i>IEEE Reference Guide</i>, V11.29.2023. 2023. Accessed: Sep. 5, 2024. [Online]. Available: <a href="https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf">https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf</a>
 </p>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<p><p class="outline-2">Author: Northwestern University MS in Robotics.  Date: October 5, 2026.</p></p>
+<p><p class="outline-2">Author: Northwestern University MS in Robotics.  Date: December 21, 2026.</p></p>
 </div>
 </body>
 </html>

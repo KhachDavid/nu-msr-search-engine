@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-04 Wed 16:37 -->
+<!-- 2026-12-22 Tue 13:53 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Franka Setup</title>
@@ -21,7 +21,7 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#overview-1-P-1">Overview</a></li>
+<li><a href="#overview-1-P-2">Overview</a></li>
 <li><a href="#workstation-computer-1-P-1">Workstation Computer</a>
 <ul>
 <li><a href="#operating-system-2-P-1">Operating System</a>
@@ -53,9 +53,9 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-overview-1-P-1" class="outline-2">
-<h2 id="overview-1-P-1">Overview</h2>
-<div class="outline-text-2" id="text-org57cd79a">
+<div id="outline-container-overview-1-P-2" class="outline-2">
+<h2 id="overview-1-P-2">Overview</h2>
+<div class="outline-text-2" id="text-orgc1e601e">
 <ul class="org-ul">
 <li>Describes the setup for the <a href="https://www.mccormick.northwestern.edu/robotics/">Northwestern MS in Robotics</a> program's Franka Emika Panda robots (since renamed to FER).</li>
 <li>These setup instructions are for to configure the robots themselves: most students will want to follow <a href="./ros_notes/ros2/franka.html">Franka Notes</a></li>
@@ -64,7 +64,7 @@
 </div>
 <div id="outline-container-workstation-computer-1-P-1" class="outline-2">
 <h2 id="workstation-computer-1-P-1">Workstation Computer</h2>
-<div class="outline-text-2" id="text-orga6a1910">
+<div class="outline-text-2" id="text-org06159a6">
 <ul class="org-ul">
 <li>These instructions are for how our Franka workstation computers are setup.</li>
 <li>Do NOT run these instructions on your personal computer, unless you want to turn it into a Realtime Linux system capable of directly plugging in
@@ -73,7 +73,7 @@ to the Franka Robot (likely not what you want).</li>
 </div>
 <div id="outline-container-operating-system-2-P-1" class="outline-3">
 <h3 id="operating-system-2-P-1">Operating System</h3>
-<div class="outline-text-3" id="text-orgf4510b6">
+<div class="outline-text-3" id="text-org4519089">
 <ol class="org-ol">
 <li>Install Ubuntu according to the <a href="https://nu-msr.github.io/hackathon/computer_setup.html">Computer Setup</a> (skipping over System76-specific instructions and most desktop customization)
 <ul class="org-ul">
@@ -91,7 +91,7 @@ to the Franka Robot (likely not what you want).</li>
 </div>
 <div id="outline-container-realtime-linux-3-P-1" class="outline-4">
 <h4 id="realtime-linux-3-P-1">Realtime Linux</h4>
-<div class="outline-text-4" id="text-org0663585">
+<div class="outline-text-4" id="text-org75a0c89">
 <ol class="org-ol">
 <li>Install the realtime kernel:
 <code>sudo apt install ubuntu-realtime --no-install-recommends</code></li>
@@ -99,42 +99,44 @@ to the Franka Robot (likely not what you want).</li>
 Permissions must be set for the user to start processes with realtime priority, as per <a href="https://frankaemika.github.io/docs/installation_linux.html#allow-a-user-to-set-real-time-permissions-for-its-processes">Franka Installation Instructions</a>:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="org-comment-delimiter"># </span><span class="org-comment">Create a realtime group
+<pre class="src src-bash"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Create a realtime group
 </span>sudo addgroup realtime
 <span class="org-comment-delimiter"># </span><span class="org-comment">Add users to the realtime group
-</span>sudo usermod -a -G realtime $(<span class="org-sh-quoted-exec">whoami</span>)
+</span>sudo usermod -a -G realtime $(whoami)
 sudo usermod -a -G realtime student
-</pre>
+</code></pre>
 </div></li>
-<li>Edit <code>/etc/security/limits.conf</code></li>
-</ol>
+<li><p>
+Edit <code>/etc/security/limits.conf</code>
+</p>
 <div class="org-src-container">
-<pre class="src src-nil">@realtime soft rtprio 99
+<pre class="src src-nil"><code>@realtime soft rtprio 99
 @realtime soft priority 99
 @realtime soft memlock 102400
 @realtime hard rtprio 99
 @realtime hard priority 99
 @realtime hard memlock 102400
-</pre>
-</div>
+</code></pre>
+</div></li>
+</ol>
 </div>
 </div>
 <div id="outline-container-franka-workspace-3-P-1" class="outline-4">
 <h4 id="franka-workspace-3-P-1">Franka Workspace</h4>
-<div class="outline-text-4" id="text-orgf83df9e">
+<div class="outline-text-4" id="text-org864a0cc">
 <ol class="org-ol">
 <li><p>
 Create a new ROS 2 workspace:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">sudo mkdir -p /opt/ros/franka/src
-sudo chown -R $(<span class="org-sh-quoted-exec">whoami</span>):$(<span class="org-sh-quoted-exec">whoami</span>) <span class="org-comment-delimiter"># </span><span class="org-comment">We will build everything as the current user
+<pre class="src src-bash"><code>sudo mkdir -p /opt/ros/franka/src
+sudo chown -R $(whoami):$(whoami) <span class="org-comment-delimiter"># </span><span class="org-comment">We will build everything as the current user
 </span><span class="org-builtin">cd</span> /opt/ros/franka
 vcs import --input https://nu-msr.github.io/images/franka.repos src
 rosdep install --from-paths src -y --ignore-src -r
 colcon build --merge-install --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
 sudo chown -R root:root /opt/ros/franka <span class="org-comment-delimiter"># </span><span class="org-comment">Make it all owned by root again</span>
-</pre>
+</code></pre>
 </div></li>
 <li>Users should source <code>/opt/ros/franka/install/setup.bash</code> to use the Franka code.
 <ul class="org-ul">
@@ -144,10 +146,10 @@ sudo chown -R root:root /opt/ros/franka <span class="org-comment-delimiter"># </
 Add the following content to the <code>.bashrc</code> of user accounts
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="org-keyword">if</span> [ -z <span class="org-string">"$DISPLAY"</span>]; <span class="org-keyword">then</span>
+<pre class="src src-bash"><code><span class="org-keyword">if</span> [ -z <span class="org-string">"$DISPLAY"</span>]; <span class="org-keyword">then</span>
     <span class="org-builtin">export</span> <span class="org-variable-name">DISPLAY</span>=:0
 <span class="org-keyword">fi</span>
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>This is a workaround because MoveitConfigsUtils assumes that the <code>DISPLAY</code> variable is set.</li>
@@ -162,7 +164,7 @@ Add the following content to the <code>.bashrc</code> of user accounts
 </div>
 <div id="outline-container-ethernet-connections-3-P-1" class="outline-4">
 <h4 id="ethernet-connections-3-P-1">Ethernet Connections</h4>
-<div class="outline-text-4" id="text-orgfdf018c">
+<div class="outline-text-4" id="text-org752f3c8">
 <ul class="org-ul">
 <li><code>lan0 (enp109s0)</code>: This is the 1Gb/s ethernet port built into the motherboard. It is used to connect to the laptop.
 <ul class="org-ul">
@@ -187,7 +189,7 @@ Add the following content to the <code>.bashrc</code> of user accounts
 </div>
 <div id="outline-container-bridge-3-P-1" class="outline-4">
 <h4 id="bridge-3-P-1">Bridge</h4>
-<div class="outline-text-4" id="text-org36766fb">
+<div class="outline-text-4" id="text-org8212b71">
 <ul class="org-ul">
 <li>All connections are bridged on <code>br0</code> on <code>station&lt;X&gt;</code>, which is given ip address <code>192.168.18.&lt;X&gt;</code>
 <ul class="org-ul">
@@ -198,13 +200,13 @@ Add the following content to the <code>.bashrc</code> of user accounts
 Create the bridge and slaves:
 </p>
 <div class="org-src-container">
-<pre class="src src-nil"># Create the bridge
+<pre class="src src-nil"><code># Create the bridge
 nmcli con add type bridge ifname br0
 # Add the slaves
 nmcli con add type ethernet con-name br-laptop ifname lan0 master br0
 nmcli con add type ethernet con-name br-ext0 ifname lan10g0 master br0
 nmcli con add type ethernet con-name br-ext1 ifname lan10g1 master br0
-</pre>
+</code></pre>
 </div></li>
 <li>Disable Spanning-Tree Protocol: <code>nmcli con modify bridge-br0 bridge.stp no</code>
 <ul class="org-ul">
@@ -220,7 +222,7 @@ nmcli con add type ethernet con-name br-ext1 ifname lan10g1 master br0
 </div>
 <div id="outline-container-addresses-3-P-1" class="outline-4">
 <h4 id="addresses-3-P-1">Addresses</h4>
-<div class="outline-text-4" id="text-orge3352bc">
+<div class="outline-text-4" id="text-org22953ba">
 <ul class="org-ul">
 <li>The Franka control boxes are given their static IP addresses in the Desk web interface (Settings → Network).</li>
 <li>The laptop plugged into the <code>1g</code> port is always accessible as <code>laptop</code> or <code>&lt;hostname&gt;</code></li>
@@ -234,7 +236,7 @@ nmcli con add type ethernet con-name br-ext1 ifname lan10g1 master br0
 </div>
 <div id="outline-container-dns-and-dhcp-3-P-1" class="outline-4">
 <h4 id="dns-and-dhcp-3-P-1">DNS and DHCP</h4>
-<div class="outline-text-4" id="text-orge838c9c">
+<div class="outline-text-4" id="text-org28f7136">
 <ul class="org-ul">
 <li>Each station runs <code>dnsmasq</code> to provide DNS for all of the hosts and DHCP for the laptop plugged in to <code>lan0</code>.</li>
 <li>The laptop gets its network configuration from the DHCP server</li>
@@ -258,7 +260,7 @@ nmcli con add type ethernet con-name br-ext1 ifname lan10g1 master br0
 </ul></li>
 <li>Copy <a href="./images/franka_route.sh">./images/franka_route.sh</a> to <code>/usr/local/bin/franka_route.sh</code> on <code>station&lt;X&gt;</code>
 <ul class="org-ul">
-<li>This script makes the laptop the station's default route (see <a href="#org86175f6">Internet</a>) and clears out previous dhcp leases when a new laptop connects</li>
+<li>This script makes the laptop the station's default route (see <a href="#org8cb149f">Internet</a>) and clears out previous dhcp leases when a new laptop connects</li>
 <li><code>sudo wget -O /usr/local/bin/franka_route.sh https://nu-msr.github.io/images/franka_route.sh</code></li>
 <li><code>sudo chmod 755 /usr/local/bin/franka_route.sh</code></li>
 <li><code>sudo mkdir -p /etc/dnsmasq_hosts</code></li>
@@ -279,7 +281,7 @@ nmcli con add type ethernet con-name br-ext1 ifname lan10g1 master br0
 </div>
 <div id="outline-container-ssh-3-P-1" class="outline-4">
 <h4 id="ssh-3-P-1">SSH</h4>
-<div class="outline-text-4" id="text-org2d08cd2">
+<div class="outline-text-4" id="text-org9b35314">
 <p>
 The <code>station</code> should have an <code>ssh</code> server:
 </p>
@@ -291,7 +293,7 @@ The <code>station</code> should have an <code>ssh</code> server:
 </div>
 <div id="outline-container-ntp-3-P-1" class="outline-4">
 <h4 id="ntp-3-P-1">NTP</h4>
-<div class="outline-text-4" id="text-org844ea81">
+<div class="outline-text-4" id="text-org473af39">
 <ul class="org-ul">
 <li>The <code>station</code> computer is not usually connected to the internet.</li>
 <li>It needs to be synchronized with the user's laptop time.</li>
@@ -304,9 +306,9 @@ The <code>station</code> should have an <code>ssh</code> server:
 Make the <code>station</code> synchronize its time to the laptop (<code>laptop</code> is the name <code>dnsmasq</code> gives the connected laptop):
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="org-builtin">echo</span> <span class="org-string">"server laptop iburst minpoll -1 maxpoll 3"</span> | sudo tee /etc/chrony/conf.d/franka.conf
+<pre class="src src-bash"><code><span class="org-builtin">echo</span> <span class="org-string">"server laptop iburst minpoll -1 maxpoll 3"</span> | sudo tee /etc/chrony/conf.d/franka.conf
 sudo systemctl restart chrony
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>If your laptop is running <code>chrony</code> then the <code>station</code> will connect to laptop and synchronize it's time</li>
@@ -316,7 +318,7 @@ sudo systemctl restart chrony
 </div>
 <div id="outline-container-internet-3-P-1" class="outline-4">
 <h4 id="internet-3-P-1">Internet</h4>
-<div class="outline-text-4" id="text-org86175f6">
+<div class="outline-text-4" id="text-org8cb149f">
 <ol class="org-ol">
 <li>The Franka robots are, by default, intentionally disconnected from the internet</li>
 <li>To get internet on the Franka, it is easiest to route through the user's laptop:
@@ -338,7 +340,7 @@ sudo systemctl restart chrony
 </div>
 <div id="outline-container-reverse-proxy-3-P-1" class="outline-4">
 <h4 id="reverse-proxy-3-P-1">Reverse Proxy</h4>
-<div class="outline-text-4" id="text-orge18af6c">
+<div class="outline-text-4" id="text-org1c45008">
 <ol class="org-ol">
 <li>The Franka Panda's SSH certificate has expired, making it difficult to access the web UI from Firefox (because Firefox will not let users add exceptions
 for expired certificates through the UI).</li>
@@ -348,26 +350,26 @@ for expired certificates through the UI).</li>
 Install <code>nginx</code> and download <a href="./images/http-proxy">./images/http-proxy</a>:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">sudo apt install nginx
+<pre class="src src-bash"><code>sudo apt install nginx
 sudo wget -O /etc/nginx/sites-available/http-proxy https://nu-msr.github.io/images/http-proxy
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 Enable the proxy and disable the default site:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">sudo ln -s /etc/nginx/sites-available/http-proxy /etc/nginx/sites-enabled/http-proxy
+<pre class="src src-bash"><code>sudo ln -s /etc/nginx/sites-available/http-proxy /etc/nginx/sites-enabled/http-proxy
 sudo rm /etc/nginx/sites-enabled/default
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 Create a self-signed <code>ssl</code> certificate (browsers will warn about it once since it isn't trusted)
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">sudo mkdir -p /etc/nginx/ssl
+<pre class="src src-bash"><code>sudo mkdir -p /etc/nginx/ssl
 sudo openssl req -x509 -noenc -newkey rsa:4096 -days 36500 -subj <span class="org-string">"/CN=station"</span> <span class="org-sh-escaped-newline">\</span>
      -keyout /etc/nginx/ssl/station.key -out /etc/nginx/ssl/station.crt
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>If we ever moved to trust the certficate (e.g., providing students with my own cert) then we would need to set the domain properly in the cert and customize it per host</li>
@@ -376,9 +378,9 @@ sudo openssl req -x509 -noenc -newkey rsa:4096 -days 36500 -subj <span class="or
 Check the configuration and load it:
 </p>
 <div class="org-src-container">
-<pre class="src src-bash">sudo nginx -t
+<pre class="src src-bash"><code>sudo nginx -t
 sudo systemctl reload nginx
-</pre>
+</code></pre>
 </div></li>
 </ul></li>
 </ol>
@@ -387,7 +389,7 @@ sudo systemctl reload nginx
 </div>
 <div id="outline-container-ros-2-iron-2-P-1" class="outline-3">
 <h3 id="ros-2-iron-2-P-1">ROS 2 Iron</h3>
-<div class="outline-text-3" id="text-org39cdf85">
+<div class="outline-text-3" id="text-orgf74a13b">
 <ol class="org-ol">
 <li>A ROS 2 Iron docker container is available on dockerhub at <a href="https://hub.docker.com/repository/docker/reem17/franka_iron/general">https://hub.docker.com/repository/docker/reem17/franka_iron/general</a></li>
 <li>Install docker on station: <code>sudo apt install --no-install-recommends docker.io</code></li>
@@ -395,10 +397,10 @@ sudo systemctl reload nginx
 Docker messes up network settings with network bridges. To fix, create <code>/etc/docker/daemon.json</code> with the following content:
 </p>
 <div class="org-src-container">
-<pre class="src src-json">{
+<pre class="src src-json"><code>{
     "bridge": "br0"
 }
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>See <a href="https://wiki.archlinux.org/title/Docker#Starting_Docker_breaks_KVM_bridged_networking">https://wiki.archlinux.org/title/Docker#Starting_Docker_breaks_KVM_bridged_networking</a> (accessed on 10/31/2024) for more information.</li>
@@ -422,8 +424,8 @@ Docker messes up network settings with network bridges. To fix, create <code>/et
 </ul></li>
 </ol>
 </div>
-<details id="org4183015"><summary class="header-4">Building The Container</summary>
-<div class="outline-text-4" id="text-org4183015">
+<details id="orgc4780e5"><summary class="header-4">Building The Container</summary>
+<div class="outline-text-4" id="text-orgc4780e5">
 <ul class="org-ul">
 <li>The docker file context is available here: <a href="./images/franka_docker/Dockerfile">Dockerfile</a>.</li>
 <li>The <a href="./images/franka_docker/limits.conf">limits.conf</a> file must be in the build context folder.</li>
@@ -435,7 +437,7 @@ Docker messes up network settings with network bridges. To fix, create <code>/et
 </div>
 <div id="outline-container-final-touches-2-P-1" class="outline-3">
 <h3 id="final-touches-2-P-1">Final Touches</h3>
-<div class="outline-text-3" id="text-org8e6acbf">
+<div class="outline-text-3" id="text-org6c0e915">
 <ol class="org-ol">
 <li>Make sure that in the bios setup, the option to need to "press F1 on boot failure" is disabled. Otherwise if power is cut the user
 will need a keyboard.</li>

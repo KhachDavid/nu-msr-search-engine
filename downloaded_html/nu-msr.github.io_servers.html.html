@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-09-15 Tue 09:58 -->
+<!-- 2026-12-22 Tue 13:53 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MSR GPU Servers</title>
@@ -45,7 +45,7 @@
 </nav>
 <div id="outline-container-servers-1-P-1" class="outline-2">
 <h2 id="servers-1-P-1">Servers</h2>
-<div class="outline-text-2" id="text-orge104b54">
+<div class="outline-text-2" id="text-org90b37cf">
 <p>
 Northwestern MSR maintains several servers for use by MSR students:
 </p>
@@ -80,7 +80,7 @@ Northwestern MSR maintains several servers for use by MSR students:
 </div>
 <div id="outline-container-technical-specifications-2-P-1" class="outline-3">
 <h3 id="technical-specifications-2-P-1">Technical Specifications</h3>
-<div class="outline-text-3" id="text-org824039e">
+<div class="outline-text-3" id="text-orgf716ca3">
 <p>
 Lambda Labs Workstations with:
 </p>
@@ -94,7 +94,7 @@ Lambda Labs Workstations with:
 </div>
 <div id="outline-container-hosts-2-P-1" class="outline-3">
 <h3 id="hosts-2-P-1">Hosts</h3>
-<div class="outline-text-3" id="text-orgffce566">
+<div class="outline-text-3" id="text-orgc4c7e6a">
 <p>
 The GPU servers are available at
 </p>
@@ -106,7 +106,7 @@ The GPU servers are available at
 </div>
 <div id="outline-container-data-storage-2-P-1" class="outline-3">
 <h3 id="data-storage-2-P-1">Data Storage</h3>
-<div class="outline-text-3" id="text-orgbdc8ca6">
+<div class="outline-text-3" id="text-orge574d16">
 <ul class="org-ul">
 <li>You should assume that data on the GPU servers can be deleted without notice at the end of each quarter</li>
 <li>There is no redundancy on the server so backup everything that is important to you</li>
@@ -121,7 +121,7 @@ The GPU servers are available at
 </div>
 <div id="outline-container-usage-hints-2-P-1" class="outline-3">
 <h3 id="usage-hints-2-P-1">Usage Hints</h3>
-<div class="outline-text-3" id="text-orgc8e3b66">
+<div class="outline-text-3" id="text-orgf3b517a">
 <ol class="org-ol">
 <li>Use <a href="https://github.com/tmux/tmux/wiki">tmux</a> to persist your session across ssh logins
 <ul class="org-ul">
@@ -167,7 +167,7 @@ Some useful software on the GPU machines includes:
 </div>
 <div id="outline-container-docker-2-P-1" class="outline-3">
 <h3 id="docker-2-P-1">Docker</h3>
-<div class="outline-text-3" id="text-orge038b68">
+<div class="outline-text-3" id="text-org9321fe7">
 <ul class="org-ul">
 <li>If the preinstalled software is not sufficient (wrong versions etc) then you should make a <a href="https://docs.docker.com/get-started/">docker image</a> to do what you need</li>
 <li>All users can access Docker only in rootless mode. Docker rootless mode is already set up for you.</li>
@@ -201,7 +201,7 @@ Some useful software on the GPU machines includes:
 </div>
 <div id="outline-container-technical-specifications-2-P-2" class="outline-3">
 <h3 id="technical-specifications-2-P-2">Technical Specifications</h3>
-<div class="outline-text-3" id="text-orgc76a1eb">
+<div class="outline-text-3" id="text-orgd8c913c">
 <ol class="org-ol">
 <li><code>tank.mech.northwestern.edu</code></li>
 <li>26TB of RAIDZ2 Storage</li>
@@ -222,7 +222,7 @@ Some useful software on the GPU machines includes:
 Customize <a href="./code/backup.bash">./code/backup.bash</a> to back up your home directory
 </p>
 <div class="org-src-container">
-<pre class="src src-bash"><span class="org-comment-delimiter">#</span><span class="org-comment">!/usr/bin/</span><span class="org-keyword">bash</span><span class="org-comment">
+<pre class="src src-bash"><code><span class="org-comment-delimiter">#</span><span class="org-comment">!/usr/bin/</span><span class="org-keyword">bash</span><span class="org-comment">
 </span>rsync -aH <span class="org-sh-escaped-newline">\</span>
     --info=progress2 --no-inc-recursive -h <span class="org-sh-escaped-newline">\</span>
     --delete <span class="org-sh-escaped-newline">\</span>
@@ -230,8 +230,8 @@ Customize <a href="./code/backup.bash">./code/backup.bash</a> to back up your ho
     --exclude=<span class="org-string">'.cache/'</span> <span class="org-sh-escaped-newline">\</span>
     --exclude=<span class="org-string">'.ssh/id_ed25519'</span> <span class="org-sh-escaped-newline">\</span>
     <span class="org-string">"$HOME/"</span> <span class="org-sh-escaped-newline">\</span>
-    <span class="org-string">"&lt;netid&gt;@tank.mech.northwestern.edu:$(</span><span class="org-sh-quoted-exec">hostname -s</span><span class="org-string">)/"</span>
-</pre>
+    <span class="org-string">"&lt;netid&gt;@tank.mech.northwestern.edu:$(hostname -s)/"</span>
+</code></pre>
 </div></li>
 <li>You will need to replace <code>&lt;netid&gt;</code> with your netid</li>
 <li>By default I exclude some local directories that don't belong on the server and your private ssh key</li>
